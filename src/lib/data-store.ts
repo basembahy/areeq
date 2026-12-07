@@ -37,8 +37,8 @@ export const DEFAULT_SETTINGS: SystemSettings = {
   instagram_url: 'https://www.instagram.com/areeq__perfumes?jplx=cGJ0dHJtaHM4Njkw',
   store_address_en: 'Cairo, Egypt',
   store_address_ar: 'القاهرة، مصر',
-  announcement_en: 'Complimentary delivery across Egypt on orders above 2,500 EGP',
-  announcement_ar: 'توصيل مجاني لجميع المحافظات للطلبات فوق 2,500 جنيه',
+  announcement_en: '',
+  announcement_ar: '',
 };
 
 function parseJsonSafe<T>(raw: string | null | undefined, fallback: T): T {

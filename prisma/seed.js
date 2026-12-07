@@ -366,12 +366,12 @@ const DEFAULT_SETTINGS_RECORDS = [
   { key: 'store_address_ar', value: 'القاهرة، مصر', description: 'Store address (AR)' },
   {
     key: 'announcement_en',
-    value: 'Complimentary delivery across Egypt on orders above 2,500 EGP',
+    value: '',
     description: 'Top announcement text (EN)',
   },
   {
     key: 'announcement_ar',
-    value: 'توصيل مجاني لجميع المحافظات للطلبات فوق 2,500 جنيه',
+    value: '',
     description: 'Top announcement text (AR)',
   },
 ];
