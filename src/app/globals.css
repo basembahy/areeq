@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink-obsidian: #070606;
+  --surface-velvet: #12100e;
+  --surface-atelier: #1b1714;
+  --gold-burnished: #d4a853;
+  --gold-bright: #e8c57b;
+  --gold-antique: #9a7228;
+  --parchment-ivory: #f5efe6;
+  --sand-muted: #a89a87;
+  --hairline-gold: rgba(212, 168, 83, 0.18);
+  --hairline-gold-strong: rgba(212, 168, 83, 0.42);
+}
+
+html {
+  background-color: var(--ink-obsidian);
+  color: var(--parchment-ivory);
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--ink-obsidian);
+  color: var(--parchment-ivory);
+  font-feature-settings: 'kern' 1, 'liga' 1;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Arabic typography automatically uses Amiri for display headings and Cairo for body */
+html[dir='rtl'] body {
+  font-family: var(--font-cairo), system-ui, sans-serif;
+}
+
+html[dir='rtl'] .font-display {
+  font-family: var(--font-amiri), serif;
+}
+
+html[dir='ltr'] .font-display {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+/* Signature architectural arch echoing the lotus crest of the Areeq calligraphy */
+.areeq-arch {
+  border-top-left-radius: 999px;
+  border-top-right-radius: 999px;
+  border-bottom-left-radius: 0.25rem;
+  border-bottom-right-radius: 0.25rem;
+}
+
+/* Subtle metallic sheen reserved strictly for primary brand CTA */
+.btn-gold {
+  background: linear-gradient(135deg, #b88a34 0%, #dfc078 52%, #b5842e 100%);
+  color: #070606;
+  transition: filter 180ms ease, transform 150ms ease;
+}
+
+.btn-gold:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.btn-gold:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+/* One orchestrated entrance reserved for hero centerpiece */
+@keyframes heroReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-reveal {
+  animation: heroReveal 720ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-reveal {
+    animation: none;
+  }
+}
+
+/* Accessible focus outlines */
+:focus-visible {
+  outline: 2px solid var(--gold-burnished);
+  outline-offset: 2px;
+}
+
+/* Quiet custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070606;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2b241d;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #59462b;
+}

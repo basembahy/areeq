@@ -1,0 +1,111 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  username     String   @unique
+  email        String   @unique
+  passwordHash String
+  name         String
+  phone        String?
+  image        String?
+  provider     String   @default("credentials") // credentials | google
+  providerId   String?
+  role         String   @default("USER") // SUPER_ADMIN | ADMIN | USER
+  permissions  String   @default("[]")   // JSON array: ["products","orders","settings","admins"]
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  orders       Order[]
+
+  @@map("users")
+}
+
+model Product {
+  id            String      @id @default(cuid())
+  titleEn       String
+  titleAr       String
+  slug          String      @unique
+  subtitleEn    String?
+  subtitleAr    String?
+  descriptionEn String
+  descriptionAr String
+  category      String      // OUD_ORIENTAL | MEN | WOMEN | UNISEX | GIFT_SETS
+  concentration String      @default("Extrait de Parfum")
+  volumeMl      Int         @default(100)
+  topNotesEn    String      @default("")
+  topNotesAr    String      @default("")
+  heartNotesEn  String      @default("")
+  heartNotesAr  String      @default("")
+  baseNotesEn   String      @default("")
+  baseNotesAr   String      @default("")
+  imageUrls     String      @default("[]") // JSON array of URLs
+  price         Float
+  originalPrice Float?
+  stock         Int         @default(10)
+  featured      Boolean     @default(false)
+  isAvailable   Boolean     @default(true)
+  sortOrder     Int         @default(0)
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  orderItems    OrderItem[]
+
+  @@map("products")
+}
+
+model Order {
+  id                          String      @id @default(cuid())
+  orderNumber                 String      @unique // e.g. ARQ-2026-1042
+  userId                      String?
+  user                        User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  customerName                String
+  customerEmail               String
+  customerPhone               String
+  shippingAddress             String      @default("")
+  shippingCity                String      @default("Cairo")
+  notes                       String?
+  subtotalAmount              Float       @default(0)
+  shippingFee                 Float       @default(0)
+  totalAmount                 Float
+  paymentMethod               String      // INSTAPAY | VODAFONE_CASH | COD
+  paymentAccountUsed          String?
+  paymentStatus               String      @default("PENDING_PAYMENT") // PENDING_PAYMENT | PAYMENT_SUBMITTED | APPROVED | REJECTED
+  paymentProofImage           String?
+  paymentSenderPhoneOrAccount String?
+  adminNote                   String?
+  status                      String      @default("PENDING") // PENDING | PROCESSING | SHIPPED | DELIVERED | CANCELLED
+  createdAt                   DateTime    @default(now())
+  updatedAt                   DateTime    @updatedAt
+  items                       OrderItem[]
+
+  @@map("orders")
+}
+
+model OrderItem {
+  id           String   @id @default(cuid())
+  orderId      String
+  order        Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId    String?
+  product      Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  productTitle String
+  category     String
+  volumeMl     Int      @default(100)
+  unitPrice    Float
+  quantity     Int      @default(1)
+
+  @@map("order_items")
+}
+
+model Setting {
+  key         String   @id
+  value       String
+  description String?
+  updatedAt   DateTime @updatedAt
+
+  @@map("settings")
+}
