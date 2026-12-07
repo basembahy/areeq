@@ -389,23 +389,21 @@ export default function SettingsTab() {
           </div>
           <p className="text-xs text-sand leading-relaxed">
             Download a consistent point-in-time snapshot of the entire Areeq SQLite database
-            (perfumes, orders, users, and settings). For automated scripts, call{' '}
+            (perfumes, orders, users, and settings). Open directly in any browser with your secret
+            key in the URL:{' '}
             <code className="px-1.5 py-0.5 rounded bg-obsidian text-gold" dir="ltr">
-              GET /api/admin/backup
+              /api/admin/backup?key=YOUR_DB_BACKUP_SECRET
             </code>{' '}
-            with the{' '}
+            or{' '}
             <code className="px-1.5 py-0.5 rounded bg-obsidian text-gold" dir="ltr">
-              x-backup-key
-            </code>{' '}
-            header or{' '}
-            <code className="px-1.5 py-0.5 rounded bg-obsidian text-gold" dir="ltr">
-              ?key=YOUR_DB_BACKUP_SECRET
+              /api/admin/backup/YOUR_DB_BACKUP_SECRET
             </code>
             .
           </p>
 
           <a
             href="/api/admin/backup"
+            download
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md border border-gold/40 bg-obsidian text-gold hover:bg-gold hover:text-obsidian text-xs font-semibold transition-colors"
           >
             <Download className="w-4 h-4" />

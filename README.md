@@ -30,17 +30,14 @@ Open `http://localhost:4000` for the storefront and `http://localhost:4000/admin
 
 ## Secret SQLite Backup API
 
-Download a consistent point-in-time `.db` backup using either the header or query secret configured in `DB_BACKUP_SECRET`:
+Download a consistent point-in-time `.db` backup directly in any browser by passing `DB_BACKUP_SECRET` in the URL:
 
-```bash
-curl -H "x-backup-key: YOUR_DB_BACKUP_SECRET" \
-  http://localhost:4000/api/admin/backup -o areeq-backup.db
-```
+- Path URL: `http://localhost:4000/api/admin/backup/YOUR_DB_BACKUP_SECRET`
+- Query URL: `http://localhost:4000/api/admin/backup?key=YOUR_DB_BACKUP_SECRET`
+- Header (for scripts/cron):
+  ```bash
+  curl -H "x-backup-key: YOUR_DB_BACKUP_SECRET" \
+    http://localhost:4000/api/admin/backup -o areeq-backup.db
+  ```
 
-Or via query parameter:
-
-```bash
-curl "http://localhost:4000/api/admin/backup?key=YOUR_DB_BACKUP_SECRET" -o areeq-backup.db
-```
-
-Signed-in `SUPER_ADMIN` users can also download backups directly from `/admin` → **Settings & Backup**.
+Opening `/api/admin/backup` directly in a browser while signed in as `SUPER_ADMIN` starts the download immediately; otherwise it shows a clean backup-key prompt.
