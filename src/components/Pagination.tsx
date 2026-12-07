@@ -45,7 +45,7 @@ export default function Pagination({
           : ''}
       </p>
 
-      <nav className="flex items-center gap-1.5" aria-label="Pagination">
+      <nav className="flex flex-wrap items-center justify-center gap-1.5" aria-label="Pagination">
         <button
           type="button"
           disabled={currentPage <= 1}

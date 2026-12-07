@@ -318,11 +318,11 @@ export default function CheckoutPage() {
                             : 'bg-velvet border-gold/15 hover:border-gold/40'
                         }`}
                       >
-                        <div>
+                        <div className="min-w-0 flex-1">
                           {acc.title && (
                             <p className="text-xs text-sand">{acc.title}</p>
                           )}
-                          <p className="text-sm font-semibold text-ivory font-mono" dir="ltr">
+                          <p className="text-sm font-semibold text-ivory font-mono break-all" dir="ltr">
                             {val}
                           </p>
                           {acc.holderName && (

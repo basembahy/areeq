@@ -257,11 +257,11 @@ export default function OrderDetailsPage({ params }: { params: { id: string } })
 
             {paymentTarget && (
               <div className="p-4 rounded-md bg-obsidian border border-gold/25 flex flex-wrap items-center justify-between gap-4">
-                <div>
+                <div className="min-w-0 flex-1">
                   <p className="text-xs text-sand">
                     {order.paymentMethod === 'INSTAPAY' ? t.instaPay : t.vodafoneCash}
                   </p>
-                  <p className="text-base font-mono font-semibold text-ivory" dir="ltr">
+                  <p className="text-base font-mono font-semibold text-ivory break-all" dir="ltr">
                     {paymentTarget}
                   </p>
                 </div>

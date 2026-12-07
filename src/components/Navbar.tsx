@@ -45,26 +45,26 @@ export default function Navbar() {
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-obsidian/92 backdrop-blur-md border-b border-gold/15">
+    <header className="sticky top-0 z-40 w-full bg-obsidian/92 backdrop-blur-md border-b border-gold/15">
       {announcement && (
-        <div className="bg-velvet border-b border-gold/10 py-2 px-4 text-center text-xs text-sand">
+        <div className="bg-velvet border-b border-gold/10 py-1.5 sm:py-2 px-3 sm:px-4 text-center text-[11px] sm:text-xs text-sand leading-snug">
           {announcement}
         </div>
       )}
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
         {/* Brand emblem + wordmark */}
-        <Link href="/" className="flex items-center gap-3 shrink-0 group">
+        <Link href="/" className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1 md:flex-initial md:shrink-0 group">
           <img
             src="/assets/areeq-logo.png"
             alt={storeName}
-            className="w-12 h-12 rounded-full object-contain"
+            className="w-9 h-9 sm:w-12 sm:h-12 rounded-full object-contain shrink-0"
           />
-          <div className="flex flex-col leading-tight">
-            <span className="font-display text-xl sm:text-2xl font-semibold tracking-wide text-ivory group-hover:text-gold transition-colors">
+          <div className="flex flex-col leading-tight min-w-0">
+            <span className="font-display text-lg sm:text-xl lg:text-2xl font-semibold tracking-wide text-ivory group-hover:text-gold transition-colors truncate">
               {storeName}
             </span>
-            <span className="text-[11px] text-sand">
+            <span className="hidden sm:block text-[11px] text-sand truncate">
               {lang === 'ar' ? 'دار العطور الشرقية الفاخرة' : 'Fine Oriental Perfumery'}
             </span>
           </div>
@@ -98,28 +98,28 @@ export default function Navbar() {
         </nav>
 
         {/* Utility controls */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
           <button
             type="button"
             onClick={toggleLang}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-ivory/85 border border-gold/20 rounded-md hover:border-gold/50 hover:text-gold transition-colors"
-            aria-label="Switch language"
+            className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 sm:py-2 text-xs font-medium text-ivory/85 border border-gold/20 rounded-md hover:border-gold/50 hover:text-gold transition-colors whitespace-nowrap"
+            aria-label={lang === 'ar' ? 'تغيير اللغة' : 'Switch language'}
           >
-            <Globe className="w-3.5 h-3.5 text-gold" />
+            <Globe className="w-3.5 h-3.5 text-gold hidden sm:block" />
             <span>{lang === 'en' ? 'العربية' : 'EN'}</span>
           </button>
 
-          {/* Bag button */}
+          {/* Bag button (floating corner count on mobile so adding items never shifts navbar width) */}
           <button
             type="button"
             onClick={() => setDrawerOpen(true)}
-            className="relative inline-flex items-center gap-2 px-3 py-2 text-xs font-medium text-ivory border border-gold/20 rounded-md hover:border-gold/50 transition-colors"
+            className="relative inline-flex items-center gap-1.5 sm:gap-2 p-2 sm:px-3 sm:py-2 text-xs font-medium text-ivory border border-gold/20 rounded-md hover:border-gold/50 transition-colors"
             aria-label={t.bag}
           >
             <ShoppingBag className="w-4 h-4 text-gold" />
             <span className="hidden sm:inline">{t.bag}</span>
             {itemCount > 0 && (
-              <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-gold text-obsidian text-[11px] font-bold flex items-center justify-center">
+              <span className="absolute -top-1.5 -end-1.5 sm:static min-w-[18px] h-[18px] px-1 rounded-full bg-gold text-obsidian text-[10px] sm:text-[11px] font-bold flex items-center justify-center">
                 {itemCount}
               </span>
             )}

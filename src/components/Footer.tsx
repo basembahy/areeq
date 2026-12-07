@@ -16,8 +16,8 @@ export default function Footer() {
   const storeAddress = lang === 'ar' ? settings.store_address_ar : settings.store_address_en;
 
   return (
-    <footer className="border-t border-gold/15 bg-velvet text-sand mt-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <footer className="border-t border-gold/15 bg-velvet text-sand mt-16 sm:mt-20 overflow-x-clip">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-24 sm:py-14">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
           {/* Brand column */}
           <div className="md:col-span-5 space-y-5">
