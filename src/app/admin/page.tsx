@@ -193,7 +193,7 @@ export default function AdminDashboardPage() {
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md border border-gold/35 bg-velvet text-xs font-medium text-gold hover:bg-gold hover:text-obsidian transition-colors"
                 >
                   <Download className="w-4 h-4" />
-                  <span>Download SQLite Backup</span>
+                  <span>Download Full Backup (.rar)</span>
                 </a>
               )}
             </div>

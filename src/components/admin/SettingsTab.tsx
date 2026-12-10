@@ -380,17 +380,19 @@ export default function SettingsTab() {
         </button>
       </form>
 
-      {/* SQLite Backup Panel (Super Admin) */}
+      {/* Full Store Backup Panel (Super Admin) */}
       {isSuperAdmin && (
         <div className="p-6 rounded-lg bg-velvet border border-gold/30 space-y-4">
           <div className="flex items-center gap-2 text-gold">
             <Database className="w-5 h-5" />
-            <h3 className="font-display text-2xl text-ivory">SQLite database backup</h3>
+            <h3 className="font-display text-2xl text-ivory">Full store backup (.rar)</h3>
           </div>
           <p className="text-xs text-sand leading-relaxed">
-            Download a consistent point-in-time snapshot of the entire Areeq SQLite database
-            (perfumes, orders, users, and settings). Open directly in any browser with your secret
-            key in the URL:{' '}
+            Download a ready-to-restore <code className="px-1 py-0.5 rounded bg-obsidian text-gold">.rar</code>{' '}
+            archive containing a consistent SQLite database snapshot (<code className="px-1 py-0.5 rounded bg-obsidian text-ivory">prisma/areeq.db</code>)
+            plus all product and payment photo folders (<code className="px-1 py-0.5 rounded bg-obsidian text-ivory">public/uploads/</code> and{' '}
+            <code className="px-1 py-0.5 rounded bg-obsidian text-ivory">public/assets/products/</code>).
+            Open directly in any browser with your secret key in the URL:{' '}
             <code className="px-1.5 py-0.5 rounded bg-obsidian text-gold" dir="ltr">
               /api/admin/backup?key=YOUR_DB_BACKUP_SECRET
             </code>{' '}
@@ -407,7 +409,7 @@ export default function SettingsTab() {
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md border border-gold/40 bg-obsidian text-gold hover:bg-gold hover:text-obsidian text-xs font-semibold transition-colors"
           >
             <Download className="w-4 h-4" />
-            <span>Download SQLite backup (.db)</span>
+            <span>Download Full Backup (.rar)</span>
           </a>
         </div>
       )}
